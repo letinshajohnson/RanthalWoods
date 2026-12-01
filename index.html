@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RanthalWoods — Homestay in the Wayanad Highlands, Kerala</title>
+<meta name="description" content="RanthalWoods is a lantern-lit homestay in the Western Ghats of Kerala. Bespoke suites, slow Malabar food, and the wildest corners of Wayanad at your doorstep.">
+<meta property="og:title" content="RanthalWoods — A Lantern in the Mist">
+<meta property="og:description" content="A homestay hidden in the Western Ghats, Kerala. Mist-filled mornings, woodfire evenings.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1675702662605-57e37a8cb2c3?q=80&w=1200&auto=format&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox='0%200%2040%2040'%20xmlns='http://www.w3.org/2000/svg'%3E%3Crect%20width='40'%20height='40'%20rx='9'%20fill='%2309130E'/%3E%3Cpath%20d='M20%206.5c-1.1%200-2%20.9-2%202v2.3h4V8.5c0-1.1-.9-2-2-2Z'%20fill='%23E07A5F'/%3E%3Crect%20x='12'%20y='12'%20width='16'%20height='15'%20rx='4.5'%20fill='none'%20stroke='%23E07A5F'%20stroke-width='2'/%3E%3Ccircle%20cx='20'%20cy='19.5'%20r='3.4'%20fill='%23C8B6D8'/%3E%3Cpath%20d='M13.5%2030h13v1.5a2%202%200%200%201-2%202h-9a2%202%200%200%201-2-2V30Z'%20fill='%23E07A5F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09130E; --surface:#0E1C15; --surface2:#14261D;
+  --fire:#E07A5F; --fire2:#F08C73; --amber:#F4A261;
+  --lav:#C8B6D8; --lavsub:rgba(200,182,216,.14);
+  --text:#F4F7F4; --text2:#B8C7B8; --line:rgba(200,216,205,.12);
+  --serif:'Cinzel',Georgia,serif; --sans:'Plus Jakarta Sans',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--fire);color:var(--bg)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#1d3226;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--fire)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+section{padding:clamp(5rem,9vw,8.5rem) 0;position:relative}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:80;background:linear-gradient(90deg,var(--fire),var(--amber),var(--lav))}
+
+/* ---------- type ---------- */
+.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--fire);display:flex;align-items:center;gap:.9rem}
+.eyebrow::before{content:"";width:2.2rem;height:1px;background:var(--fire);flex:none}
+.eyebrow.lav{color:var(--lav)}.eyebrow.lav::before{background:var(--lav)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.08}
+.h2{font-size:clamp(2rem,4.4vw,3.4rem);margin:1.2rem 0 1rem}
+.lead{color:var(--text2);max-width:56ch}
+.mono{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lav)}
+.num{font-family:var(--mono);color:var(--lav);font-size:.75rem}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:1.05rem 1.9rem;border-radius:999px;background:var(--fire);color:#160b07;transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s}
+.btn:hover{background:var(--fire2);transform:translateY(-3px);box-shadow:0 14px 40px -8px rgba(224,122,95,.45)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--lav);color:var(--lav);box-shadow:none;background:var(--lavsub)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:70;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(9,19,14,.82);backdrop-filter:blur(18px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand svg{width:34px;height:34px}
+.brand-name{font-family:var(--serif);font-size:1.12rem;font-weight:600;letter-spacing:.02em}
+.brand-name em{font-style:normal;color:var(--fire)}
+.nav-links{display:flex;gap:2.1rem;align-items:center}
+.nav-links a{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text2);transition:color .3s;position:relative;padding:.4rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--fire);transition:width .4s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.alt-pill{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;color:var(--lav);border:1px solid var(--line);border-radius:999px;padding:.5rem .9rem;display:flex;align-items:center;gap:.5rem}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--fire);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,122,95,.5)}50%{box-shadow:0 0 0 6px rgba(224,122,95,0)}}
+.nav .btn{padding:.75rem 1.4rem}
+.burger{display:none;flex-direction:column;gap:5px;padding:.5rem}
+.burger span{width:24px;height:1.5px;background:var(--text);transition:.4s var(--ease)}
+.menu{position:fixed;inset:0;z-index:90;background:rgba(9,19,14,.97);backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(1.5rem,8vw,5rem);opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+.menu.open{opacity:1;pointer-events:auto}
+.menu a{font-family:var(--serif);font-size:clamp(1.9rem,7vw,3rem);padding:.55rem 0;color:var(--text2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;transform:translateY(24px);opacity:0;transition:.6s var(--ease)}
+.menu.open a{transform:none;opacity:1}
+.menu a span{font-family:var(--mono);font-size:.65rem;color:var(--fire)}
+.menu-close{position:absolute;top:1.4rem;right:1.6rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--lav);padding:.6rem}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.14) translateY(var(--py,0));will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(9,19,14,.55) 38%,rgba(9,19,14,.25) 65%,rgba(0,0,0,.35))}
+.hero-in{position:relative;z-index:2;width:100%;padding-bottom:clamp(2rem,4vw,3.5rem)}
+.hud{position:absolute;top:110px;right:clamp(1.25rem,4vw,3rem);z-index:3;text-align:right;display:flex;flex-direction:column;gap:.5rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lav);border:1px solid var(--lavsub);background:rgba(9,19,14,.4);backdrop-filter:blur(8px);border-radius:999px;padding:.55rem 1rem;margin-bottom:1.6rem}
+h1{font-size:clamp(2.7rem,8vw,6.4rem);font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+.hl{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hl span{display:block;transform:translateY(112%);animation:lineUp 1.2s var(--ease) forwards}
+.hl:nth-child(2) span{animation-delay:.15s}
+.hl:nth-child(3) span{animation-delay:.3s}
+@keyframes lineUp{to{transform:none}}
+h1 .w-lav{color:var(--lav)}
+h1 .w-fire{color:var(--fire)}
+.hero-sub{max-width:52ch;color:var(--text2);margin:1.6rem 0 2.2rem;opacity:0;animation:fadeUp 1.1s var(--ease) .7s forwards}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 1.1s var(--ease) .9s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-stats{display:flex;gap:0;margin-top:clamp(2.4rem,5vw,4rem);border-top:1px solid var(--line);opacity:0;animation:fadeUp 1.1s var(--ease) 1.1s forwards}
+.stat{flex:1;padding:1.4rem 1.4rem 0 0;display:flex;flex-direction:column;gap:.3rem}
+.stat+.stat{padding-left:1.4rem;border-left:1px solid var(--line)}
+.stat b{font-family:var(--mono);font-weight:600;font-size:1.25rem;color:var(--text);letter-spacing:.04em}
+.stat small{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text2)}
+.scroll-cue{position:absolute;bottom:1.6rem;right:2.6rem;z-index:3;font-family:var(--mono);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.scroll-cue::after{content:"";width:1px;height:44px;background:linear-gradient(var(--fire),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.5rem 0;overflow:hidden;background:var(--surface)}
+.mq{display:flex;width:max-content;animation:mq 55s linear infinite}
+.mq:hover{animation-play-state:paused}
+.mq-set{display:flex;align-items:center;flex:none}
+.mq-set span{font-family:var(--serif);font-size:clamp(.95rem,1.7vw,1.25rem);letter-spacing:.14em;text-transform:uppercase;color:var(--text2);white-space:nowrap;padding:0 1.6rem}
+.mq-set i{color:var(--fire);font-style:normal;font-size:.8rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,4rem);align-items:start}
+.about-txt{grid-column:1/span 7}
+.about-txt .big{font-family:var(--serif);font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.5;font-weight:500;margin-bottom:1.6rem}
+.about-txt .big::first-letter{font-size:3.1em;float:left;line-height:.8;padding:.08em .18em 0 0;color:var(--fire);font-weight:600}
+.about-txt p{color:var(--text2);margin-bottom:1.2rem;max-width:60ch}
+.fieldnotes{grid-column:8/span 5;display:flex;flex-direction:column;gap:1.2rem}
+.fn-img{border:1px solid var(--line);overflow:hidden}
+.fn-img img{width:100%;aspect-ratio:4/3.4;object-fit:cover;filter:saturate(1.05) contrast(1.02);transition:transform 1.4s var(--ease)}
+.fn-img:hover img{transform:scale(1.05)}
+.fn-img.first{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.fn-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lav);padding:.8rem .2rem 0}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.4rem}
+.cred{background:var(--bg);padding:1.3rem 1.2rem}
+.cred b{font-family:var(--serif);font-size:1.05rem;display:block;margin-bottom:.3rem}
+.cred small{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text2)}
+
+/* ---------- rooms ---------- */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:clamp(2.5rem,5vw,4rem);flex-wrap:wrap}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.room{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .6s var(--ease),border-color .4s,background .4s;overflow:hidden}
+.room:hover{transform:translateY(-8px);border-color:rgba(224,122,95,.4);background:var(--surface2)}
+.room-img{position:relative;overflow:hidden;aspect-ratio:4/3}
+.room-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.room:hover .room-img img{transform:scale(1.07)}
+.room-tag{position:absolute;top:1rem;left:1rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(9,19,14,.72);backdrop-filter:blur(6px);color:var(--lav);border:1px solid var(--lavsub);padding:.45rem .8rem;border-radius:999px}
+.room-body{padding:1.7rem 1.7rem 1.9rem;display:flex;flex-direction:column;gap:1rem;flex:1}
+.room-body h3{font-size:1.35rem;font-weight:600}
+.room-cap{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fire)}
+.room-feat{font-size:.86rem;color:var(--text2);line-height:1.75;flex:1}
+.room-link{align-self:flex-start;display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text);padding-bottom:.35rem;border-bottom:1px solid var(--fire);transition:gap .3s,color .3s}
+.room-link:hover{gap:1rem;color:var(--fire2)}
+
+/* ---------- amenities ---------- */
+.amen{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.amen-cell{background:var(--bg);padding:clamp(1.8rem,3vw,2.6rem);transition:background .4s;position:relative}
+.amen-cell:hover{background:var(--surface)}
+.amen-cell svg{width:26px;height:26px;stroke:var(--fire);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.2rem}
+.amen-cell h3{font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:0;margin-bottom:.55rem}
+.amen-cell p{font-size:.84rem;color:var(--text2)}
+.amen-tag{position:absolute;top:1.4rem;right:1.4rem;font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lav);opacity:.7}
+
+/* ---------- attractions ---------- */
+.filters{display:flex;gap:.6rem;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:.6rem 1.15rem;border-radius:999px;border:1px solid var(--line);color:var(--text2);transition:.35s}
+.chip:hover{border-color:var(--lav);color:var(--lav)}
+.chip.on{background:var(--fire);border-color:var(--fire);color:#160b07;font-weight:600}
+.dests{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem}
+.dest{background:var(--surface);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .6s var(--ease),border-color .4s;animation:fadeUp .7s var(--ease)}
+.dest.hide{display:none}
+.dest:hover{transform:translateY(-6px);border-color:rgba(200,182,216,.4)}
+.dest-img{aspect-ratio:16/10;overflow:hidden;position:relative}
+.dest-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.dest:hover .dest-img img{transform:scale(1.06)}
+.dest-km{position:absolute;bottom:.9rem;right:.9rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(9,19,14,.78);backdrop-filter:blur(6px);color:var(--amber);border:1px solid rgba(244,162,97,.3);padding:.4rem .7rem;border-radius:999px}
+.dest-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.dest-body .mono{color:var(--lav)}
+.dest-body h3{font-size:1.18rem}
+.dest-body p{font-size:.85rem;color:var(--text2);flex:1}
+.dest-map{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fire);display:inline-flex;gap:.5rem;align-items:center;padding-top:.5rem;width:fit-content;border-bottom:1px solid transparent;transition:border-color .3s}
+.dest-map:hover{border-color:var(--fire)}
+.dest-note{margin-top:1.6rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text2);opacity:.75}
+
+/* ---------- gallery ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:225px;gap:1rem;grid-auto-flow:dense}
+.gitem{position:relative;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;padding:0}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease),filter .6s}
+.gitem:hover img{transform:scale(1.06);filter:brightness(1.08)}
+.gitem::after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1.1rem .9rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text);background:linear-gradient(transparent,rgba(9,19,14,.85));opacity:0;transform:translateY(8px);transition:.5s var(--ease)}
+.gitem:hover::after{opacity:1;transform:none}
+.g-a{grid-column:span 2;grid-row:span 2}
+.g-b{grid-row:span 2}
+.g-c{grid-column:span 2}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,10,7,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:clamp(1rem,4vw,3rem);opacity:0;pointer-events:none;transition:opacity .4s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:min(1100px,92vw);max-height:82vh;object-fit:contain;border:1px solid var(--line)}
+.lb-cap{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lav)}
+.lb-close{position:absolute;top:1.4rem;right:1.6rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.6rem 1.1rem;transition:.3s}
+.lb-close:hover{border-color:var(--fire);color:var(--fire)}
+
+/* ---------- testimonials ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.quote{background:var(--surface);border:1px solid var(--line);padding:2.2rem 1.9rem;display:flex;flex-direction:column;gap:1.3rem;position:relative;transition:transform .6s var(--ease),border-color .4s}
+.quote:hover{transform:translateY(-6px);border-color:rgba(200,182,216,.4)}
+.quote::before{content:"\201C";font-family:var(--serif);font-size:4rem;line-height:1;color:var(--lav);opacity:.55;position:absolute;top:1.1rem;right:1.5rem}
+.quote p{font-size:.94rem;color:var(--text);line-height:1.85;flex:1}
+.quote-meta{display:flex;flex-direction:column;gap:.25rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.quote-meta b{font-weight:600;font-size:.9rem}
+.quote-meta small{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text2)}
+.quote-meta .stayed{color:var(--fire)}
+
+/* ---------- faq ---------- */
+.faq-wrap{max-width:820px;margin:0 auto}
+.acc{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1.4rem;text-align:left;padding:1.6rem .2rem;font-family:var(--serif);font-size:clamp(1rem,1.6vw,1.2rem);font-weight:500;color:var(--text);transition:color .3s}
+.acc-btn:hover{color:var(--amber)}
+.acc-btn .ic{flex:none;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.4s var(--ease)}
+.acc-btn .ic::before{content:"+";font-family:var(--mono);color:var(--fire);font-size:1rem}
+.acc.open .acc-btn .ic{background:var(--fire);border-color:var(--fire);transform:rotate(45deg)}
+.acc.open .acc-btn .ic::before{color:#160b07}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.acc.open .acc-panel{grid-template-rows:1fr}
+.acc-inner{overflow:hidden}
+.acc-inner p{color:var(--text2);font-size:.92rem;padding:0 .2rem 1.7rem;max-width:64ch}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.wa-card{background:linear-gradient(160deg,var(--surface),var(--bg));border:1px solid var(--line);padding:2.2rem;display:flex;flex-direction:column;gap:1.3rem;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
+.wa-card h3{font-size:1.45rem}
+.wa-card p{font-size:.88rem;color:var(--text2)}
+.contact-lines{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.cline{display:flex;justify-content:space-between;gap:1.5rem;padding:1rem .1rem;border-bottom:1px solid var(--line);font-size:.85rem}
+.cline span{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lav);padding-top:.25rem}
+.cline a,.cline b{font-weight:400;color:var(--text);text-align:right;transition:color .3s}
+.cline a:hover{color:var(--fire)}
+.form{background:var(--surface);border:1px solid var(--line);padding:clamp(1.8rem,3.4vw,2.8rem);display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.form h3{grid-column:1/-1;font-size:1.5rem}
+.form label{display:flex;flex-direction:column;gap:.5rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lav)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);font-family:var(--sans);font-size:.92rem;padding:.95rem 1.05rem;border-radius:2px;transition:border-color .3s,box-shadow .3s;color-scheme:dark;width:100%}
+.form textarea{min-height:110px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--fire);box-shadow:0 0 0 3px rgba(224,122,95,.14)}
+.form-note{grid-column:1/-1;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text2);opacity:.8}
+.form .btn{grid-column:1/-1;justify-content:center}
+.sent{grid-column:1/-1;display:none;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;color:var(--amber);border:1px solid rgba(244,162,97,.35);background:rgba(244,162,97,.08);padding:1rem 1.2rem;border-radius:2px;line-height:1.9}
+.sent.show{display:block}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;background:var(--surface)}
+.foot-word{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,9vw,7.5rem);letter-spacing:.06em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(224,122,95,.35);text-transform:uppercase;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem;margin-bottom:3.5rem}
+.foot-grid p{font-size:.85rem;color:var(--text2);max-width:38ch}
+.foot-grid h4{font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fire);margin-bottom:1.1rem}
+.foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.foot-grid ul a{font-size:.85rem;color:var(--text2);transition:color .3s}
+.foot-grid ul a:hover{color:var(--lav)}
+.foot-bar{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.6rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text2)}
+
+/* ---------- floating wa + toast ---------- */
+.wa-float{position:fixed;right:1.4rem;bottom:1.4rem;z-index:65;width:56px;height:56px;border-radius:50%;background:var(--fire);display:grid;place-items:center;box-shadow:0 12px 34px -6px rgba(224,122,95,.55);transition:transform .4s var(--ease),background .3s}
+.wa-float:hover{transform:translateY(-4px) scale(1.05);background:var(--fire2)}
+.wa-float svg{width:24px;height:24px;stroke:#160b07;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);z-index:110;background:var(--surface2);border:1px solid rgba(224,122,95,.45);color:var(--text);font-size:.84rem;padding:.9rem 1.4rem;border-radius:999px;opacity:0;pointer-events:none;transition:.45s var(--ease);backdrop-filter:blur(10px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1024px){
+  .rooms,.dests,.quotes{grid-template-columns:repeat(2,1fr)}
+  .amen{grid-template-columns:repeat(2,1fr)}
+  .about-txt{grid-column:1/-1}.fieldnotes{grid-column:1/-1;flex-direction:row}
+  .fieldnotes .fn-img{flex:1}
+  .contact-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
+}
+@media(max-width:760px){
+  .nav-links,.alt-pill,.nav .btn{display:none}
+  .burger{display:flex}
+  .rooms,.dests,.quotes,.amen,.foot-grid{grid-template-columns:1fr}
+  .about-grid{gap:2rem}
+  .fieldnotes{flex-direction:column}
+  .hero-stats{flex-wrap:wrap}
+  .stat{flex:1 1 40%;padding-right:1rem}
+  .stat:nth-child(3){padding-left:0;border-left:none}
+  .form{grid-template-columns:1fr}
+  .hud{display:none}
+  .scroll-cue{display:none}
+  .creds{grid-template-columns:1fr}
+  .bento{grid-auto-rows:150px}
+  .g-b{grid-row:span 1}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" data-testid="nav-brand" aria-label="RanthalWoods home">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 6.5c-1.1 0-2 .9-2 2v2.3h4V8.5c0-1.1-.9-2-2-2Z" fill="#E07A5F"/><rect x="12" y="12" width="16" height="15" rx="4.5" fill="none" stroke="#E07A5F" stroke-width="2"/><circle cx="20" cy="19.5" r="3.4" fill="#C8B6D8"/><path d="M13.5 30h13v1.5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V30Z" fill="#E07A5F"/></svg>
+      <span class="brand-name">Ranthal<em>Woods</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about" data-testid="nav-about">The Stay</a>
+      <a href="#rooms" data-testid="nav-rooms">Suites</a>
+      <a href="#amenities" data-testid="nav-amenities">Amenities</a>
+      <a href="#attractions" data-testid="nav-attractions">Attractions</a>
+      <a href="#gallery" data-testid="nav-gallery">Gallery</a>
+      <a href="#faq" data-testid="nav-faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <span class="alt-pill"><span class="dot"></span>3,200 FT &bull; KERALA</span>
+      <a href="#contact" class="btn" data-testid="nav-enquire">Enquire</a>
+      <button class="burger" id="burger" data-testid="nav-burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu-close" id="menuClose" data-testid="menu-close">CLOSE &times;</button>
+  <a href="#about" data-testid="menu-about">The Stay <span>01</span></a>
+  <a href="#rooms" data-testid="menu-rooms">Suites <span>02</span></a>
+  <a href="#amenities" data-testid="menu-amenities">Amenities <span>03</span></a>
+  <a href="#attractions" data-testid="menu-attractions">Attractions <span>04</span></a>
+  <a href="#gallery" data-testid="menu-gallery">Gallery <span>05</span></a>
+  <a href="#faq" data-testid="menu-faq">FAQ <span>06</span></a>
+  <a href="#contact" data-testid="menu-contact">Enquire <span>07</span></a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img id="heroImg" src="https://images.unsplash.com/photo-1675702662605-57e37a8cb2c3?q=80&w=2000&auto=format&fit=crop" alt="Mist rolling over the Western Ghats rainforest"></div>
+  <div class="hud" aria-hidden="true">
+    <span class="num">11.5542&deg; N &nbsp;/&nbsp; 76.1287&deg; E</span>
+    <span class="num" style="color:var(--fire)">WESTERN GHATS &bull; WAYANAD</span>
+  </div>
+  <div class="wrap hero-in">
+    <span class="hero-badge"><span class="dot"></span>Handcrafted Homestay &bull; Kerala, India</span>
+    <h1>
+      <span class="hl"><span>Breathe Where</span></span>
+      <span class="hl"><span>The <em class="w-lav" style="font-style:normal">Forest</em></span></span>
+      <span class="hl"><span>Listens<em class="w-fire" style="font-style:normal">.</em></span></span>
+    </h1>
+    <p class="hero-sub">A lantern-lit homestay hidden in the highlands of the Western Ghats — mist-filled mornings, woodfire evenings, and the wildest corners of Wayanad at your doorstep.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn" data-testid="hero-enquire">Enquire for Dates</a>
+      <a href="#rooms" class="btn ghost" data-testid="hero-explore">Explore the Suites</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b><span data-count="3200">0</span> ft</b><small>Highland altitude</small></div>
+      <div class="stat"><b><span data-count="4">0</span></b><small>Bespoke suites</small></div>
+      <div class="stat"><b><span data-count="14">0</span> acres</b><small>Private shola forest</small></div>
+      <div class="stat"><b>Zero</b><small>Light pollution</small></div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-cue" data-testid="hero-scroll-cue" aria-label="Scroll to explore">Scroll</a>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq" id="mq">
+    <div class="mq-set">
+      <span>Ancient Shola Forests</span><i>&#10022;</i>
+      <span>Woodstove Evenings</span><i>&#10022;</i>
+      <span>Fresh Cardamom Breezes</span><i>&#10022;</i>
+      <span>Kerala Highland Architecture</span><i>&#10022;</i>
+      <span>Night Sky Lantern Trails</span><i>&#10022;</i>
+      <span>Slow Food Homestead Dining</span><i>&#10022;</i>
+      <span>Rain On Copper Gutters</span><i>&#10022;</i>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-txt">
+      <p class="eyebrow rv">01 — The Homestay</p>
+      <h2 class="h2 rv" style="--d:.08s">Built from laterite, wild teak<br>&amp; a love of the Ghats</h2>
+      <p class="big rv" style="--d:.14s">RanthalWoods began as a family grove in the Wayanad highlands — a place where the rain writes the day's only schedule.</p>
+      <p class="rv" style="--d:.2s">Today it is a small, slow homestay: thick laterite walls that keep the afternoons cool, floors of reclaimed wild teak, and terracotta roofs gathered from old Malabar homes. Four bespoke suites open onto the forest — no lobbies, no queues, no noise but the stream and the hornbills.</p>
+      <p class="rv" style="--d:.26s">Days here follow the old rhythm. Filter coffee at dawn while the mist lifts off the valley. A slow Malabar lunch cooked over firewood. Evenings under a brass ranthal — the traditional lantern that gives us our name — as the frogs begin their orchestra.</p>
+      <div class="creds rv" style="--d:.32s">
+        <div class="cred"><b>Slow Food</b><small>Firewood Malabar kitchen</small></div>
+        <div class="cred"><b>Spring Water</b><small>From protected upland springs</small></div>
+        <div class="cred"><b>Dark Skies</b><small>No city glare, only lanterns</small></div>
+      </div>
+    </div>
+    <div class="fieldnotes">
+      <figure class="fn-img first rv" style="--d:.15s">
+        <img src="https://images.unsplash.com/photo-1766671966028-618f17c3c51f?q=80&w=1000&auto=format&fit=crop" alt="Terraced tea estates in the Wayanad hills" loading="lazy">
+        <figcaption class="fn-cap"><span>Field note &mdash; 01</span><span>The estates below us</span></figcaption>
+      </figure>
+      <figure class="fn-img rv" style="--d:.3s">
+        <img src="https://images.unsplash.com/photo-1609936968684-36b55c06ab7a?q=80&w=1000&auto=format&fit=crop" alt="Wooden cottage nestled in dense forest" loading="lazy">
+        <figcaption class="fn-cap"><span>Field note &mdash; 02</span><span>The cottages within</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROOMS ================= -->
+<section id="rooms" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">02 — Stay With Us</p>
+        <h2 class="h2 rv" style="--d:.08s">Suites shaped by the forest</h2>
+      </div>
+      <p class="lead rv" style="--d:.14s;max-width:36ch">Four suites, no two alike. Rates are shared personally with every enquiry — so tell us your dates and we'll craft the stay.</p>
+    </div>
+    <div class="rooms">
+      <article class="room rv" style="--d:.05s">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1575403071235-5dcd06cbf169?q=80&w=1000&auto=format&fit=crop" alt="The Shola Glasshouse cottage exterior" loading="lazy">
+          <span class="room-tag">Panoramic Ridge View</span>
+        </div>
+        <div class="room-body">
+          <span class="room-cap">2–3 Guests &bull; King Timber Bed</span>
+          <h3>The Shola Glasshouse</h3>
+          <p class="room-feat">Wraparound mist glass, a private open-air brass tub, and morning bird canopy. Comes with its own cast-iron tea stove for highland brews.</p>
+          <button class="room-link" data-suite="The Shola Glasshouse" data-testid="room-enquire-shola">Enquire for this suite &rarr;</button>
+        </div>
+      </article>
+      <article class="room rv" style="--d:.15s">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1631630259742-c0f0b17c6c10?q=80&w=1000&auto=format&fit=crop" alt="The Lantern Loft with fireplace and forest windows" loading="lazy">
+          <span class="room-tag">Attic &amp; Fireplace</span>
+        </div>
+        <div class="room-body">
+          <span class="room-cap">2 Guests &bull; Mezzanine Loft</span>
+          <h3>The Lantern Loft</h3>
+          <p class="room-feat">A wood-burning hearth, skylight for stargazing from bed, cedar-lined reading nook and a small French balcony over the ferns.</p>
+          <button class="room-link" data-suite="The Lantern Loft" data-testid="room-enquire-loft">Enquire for this suite &rarr;</button>
+        </div>
+      </article>
+      <article class="room rv" style="--d:.25s">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?q=80&w=1000&auto=format&fit=crop" alt="The Cardamom Forest Villa surrounded by rainforest" loading="lazy">
+          <span class="room-tag">Family Sanctuary</span>
+        </div>
+        <div class="room-body">
+          <span class="room-cap">4–5 Guests &bull; Dual Suites</span>
+          <h3>The Cardamom Forest Villa</h3>
+          <p class="room-feat">A private verandah over the stream, handcrafted laterite walls, heirloom planter chairs and an outdoor fire pit for long family evenings.</p>
+          <button class="room-link" data-suite="The Cardamom Forest Villa" data-testid="room-enquire-villa">Enquire for this suite &rarr;</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AMENITIES ================= -->
+<section id="amenities">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">03 — Handcrafted Living</p>
+        <h2 class="h2 rv" style="--d:.08s">Everything you need.<br>Nothing you don't.</h2>
+      </div>
+    </div>
+    <div class="amen">
+      <div class="amen-cell rv" style="--d:.03s"><span class="amen-tag">Pure Water</span>
+        <svg viewBox="0 0 24 24"><path d="M12 21c-4.4 0-7-3-7-6.5C5 10 12 3 12 3s7 7 7 11.5c0 3.5-2.6 6.5-7 6.5Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+        <h3>Spring-Fed Dip Pool</h3><p>Natural mineral water channeled straight from protected upland mountain springs.</p>
+      </div>
+      <div class="amen-cell rv" style="--d:.09s"><span class="amen-tag">Culinary</span>
+        <svg viewBox="0 0 24 24"><path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-3.5 3-5 4-8Z"/><path d="M12 22v-3"/><path d="M7 22h10"/></svg>
+        <h3>Malabar Kitchen Hearth</h3><p>Seasonal slow cooking with garden spices, fresh coconut and hand-ground rice appams.</p>
+      </div>
+      <div class="amen-cell rv" style="--d:.15s"><span class="amen-tag">Wilderness</span>
+        <svg viewBox="0 0 24 24"><path d="M8 21V9l4-6 4 6v12"/><path d="M8 13H4v8"/><path d="M16 13h4v8"/><path d="M12 21v-4"/></svg>
+        <h3>Guided Shola Walks</h3><p>Dawn birdwatching and botanist-led trails through our private, undisturbed forest.</p>
+      </div>
+      <div class="amen-cell rv" style="--d:.21s"><span class="amen-tag">Evenings</span>
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+        <h3>The Stargazer's Firepit</h3><p>Nightly bonfires lit beside traditional brass ranthals under zero-light-pollution skies.</p>
+      </div>
+      <div class="amen-cell rv" style="--d:.27s"><span class="amen-tag">Estate Brews</span>
+        <svg viewBox="0 0 24 24"><path d="M17 8h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M8 2v2.5M12 2v2.5"/></svg>
+        <h3>Artisanal Pour-Over &amp; Spices</h3><p>Single-estate robusta &amp; arabica roasted on the property hearth, with spices to carry home.</p>
+      </div>
+      <div class="amen-cell rv" style="--d:.33s"><span class="amen-tag">Rest</span>
+        <svg viewBox="0 0 24 24"><path d="M12 6c-1.5-1.7-3.7-2.3-6-2v14c2.3-.3 4.5.3 6 2 1.5-1.7 3.7-2.3 6-2V4c-2.3-.3-4.5.3-6 2Z"/><path d="M12 6v14"/></svg>
+        <h3>Unplugged Silence Library</h3><p>Curated flora books, poetry, board games and quiet forest decks for doing beautifully little.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ATTRACTIONS ================= -->
+<section id="attractions" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow lav rv">04 — Beyond the Gate</p>
+        <h2 class="h2 rv" style="--d:.08s">The nearest wonders,<br>wild &amp; waiting</h2>
+      </div>
+      <div class="filters rv" style="--d:.14s" role="tablist" aria-label="Filter attractions">
+        <button class="chip on" data-f="all" data-testid="filter-all">All</button>
+        <button class="chip" data-f="trek" data-testid="filter-treks">Treks &amp; Views</button>
+        <button class="chip" data-f="water" data-testid="filter-waterfalls">Waterfalls</button>
+        <button class="chip" data-f="heritage" data-testid="filter-heritage">Heritage</button>
+        <button class="chip" data-f="wild" data-testid="filter-wild">Wild &amp; Scenic</button>
+      </div>
+    </div>
+    <div class="dests" id="dests">
+      <article class="dest rv" data-cat="trek" style="--d:.03s" data-testid="dest-chembra">
+        <div class="dest-img"><img src="https://images.unsplash.com/photo-1711192702535-eac61a78ecb0?q=80&w=1000&auto=format&fit=crop" alt="Verdant ridgelines near Chembra Peak" loading="lazy"><span class="dest-km">~14 km &bull; 35 min</span></div>
+        <div class="dest-body"><span class="mono">Trek &amp; Views &bull; 2,100 m ASL</span><h3>Chembra Peak &amp; Heart Lake</h3>
+        <p>Wayanad's highest peak, with a perennial heart-shaped lake perched on misty alpine grasslands. Permits arranged through us.</p>
+        <a class="dest-map" href="https://www.google.com/maps/search/?api=1&query=Chembra+Peak+Wayanad" target="_blank" rel="noopener" data-testid="map-chembra">Map &rarr;</a></div>
+      </article>
+      <article class="dest rv" data-cat="water" style="--d:.09s" data-testid="dest-soochipara">
+        <div class="dest-img"><img src="https://images.unsplash.com/photo-1633037499870-d105eb8b1daf?q=80&w=1000&auto=format&fit=crop" alt="A three-tiered waterfall in lush forest" loading="lazy"><span class="dest-km">~11 km &bull; 25 min</span></div>
+        <div class="dest-body"><span class="mono">Waterfalls &bull; Tiered Cascade</span><h3>Soochipara (Sentinel Rock) Falls</h3>
+        <p>A spectacular three-tiered fall ringed by evergreen forest, with natural rock pools for a bracing highland dip.</p>
+        <a class="dest-map" href="https://www.google.com/maps/search/?api=1&query=Soochipara+Falls+Wayanad" target="_blank" rel="noopener" data-testid="map-soochipara">Map &rarr;</a></div>
+      </article>
+      <article class="dest rv" data-cat="wild" style="--d:.15s" data-testid="dest-kandi">
+        <div class="dest-img"><img src="https://images.unsplash.com/photo-1503435980610-a51f3ddfee50?q=80&w=1000&auto=format&fit=crop" alt="Dense rainforest canopy of the 900 Kandi region" loading="lazy"><span class="dest-km">~16 km &bull; 40 min</span></div>
+        <div class="dest-body"><span class="mono">Wild &amp; Scenic &bull; Deep Canopy</span><h3>900 Kandi Glass Skywalk</h3>
+        <p>A glass cantilever stretching over ancient rainforest canopy, reached by a thrilling off-road 4x4 forest trail.</p>
+        <a class="dest-map" href="https://www.google.com/maps/search/?api=1&query=900+Kandi+Wayanad" target="_blank" rel="noopener" data-testid="map-kandi">Map &rarr;</a></div>
+      </article>
+      <article class="dest rv" data-cat="wild" style="--d:.21s" data-testid="dest-banasura">
+        <div class="dest-img"><img src="https://images.unsplash.com/photo-1592677298363-c2586b8cafde?q=80&w=1000&auto=format&fit=crop" alt="Boat on a misty reservoir at sunset" loading="lazy"><span class="dest-km">~32 km &bull; 1 hr</span></div>
+        <div class="dest-body"><span class="mono">Wild &amp; Scenic &bull; Island Reservoir</span><h3>Banasura Sagar Earth Dam</h3>
+        <p>India's largest earthen dam, set against mist-draped islands — serene boating and slow sunset viewpoints.</p>
+        <a class="dest-map" href="https://www.google.com/maps/search/?api=1&query=Banasura+Sagar+Dam+Wayanad" target="_blank" rel="noopener" data-testid="map-banasura">Map &rarr;</a></div>
+      </article>
+      <article class="dest rv" data-cat="heritage" style="--d:.27s" data-testid="dest-edakkal">
+        <div class="dest-img"><img src="https://images.unsplash.com/photo-1632307941173-5d541ea1d940?q=80&w=1000&auto=format&fit=crop" alt="Ancient stone formations of the Edakkal caves" loading="lazy"><span class="dest-km">~28 km &bull; 50 min</span></div>
+        <div class="dest-body"><span class="mono">Heritage &bull; 1,200 m ASL</span><h3>Edakkal Prehistoric Caves</h3>
+        <p>Neolithic petroglyphs carved into split granite boulders thousands of years ago, overlooking the Nilgiri hills.</p>
+        <a class="dest-map" href="https://www.google.com/maps/search/?api=1&query=Edakkal+Caves+Wayanad" target="_blank" rel="noopener" data-testid="map-edakkal">Map &rarr;</a></div>
+      </article>
+      <article class="dest rv" data-cat="wild" style="--d:.33s" data-testid="dest-muthanga">
+        <div class="dest-img"><img src="https://images.unsplash.com/photo-1500614922032-b6dd337b1313?q=80&w=1000&auto=format&fit=crop" alt="A wild elephant on a forest track" loading="lazy"><span class="dest-km">~40 km &bull; 1.2 hr</span></div>
+        <div class="dest-body"><span class="mono">Wild &amp; Scenic &bull; Tiger Reserve</span><h3>Muthanga Wildlife Sanctuary</h3>
+        <p>Elephant corridors, wild dogs and hornbills across Wayanad's flagship forest — best at first light with a forest guide.</p>
+        <a class="dest-map" href="https://www.google.com/maps/search/?api=1&query=Muthanga+Wildlife+Sanctuary+Wayanad" target="_blank" rel="noopener" data-testid="map-muthanga">Map &rarr;</a></div>
+      </article>
+    </div>
+    <p class="dest-note rv">Distances are approximate drives from the homestay &mdash; exact routes &amp; passes are shared with every booking confirmation.</p>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">05 — Visual Archive</p>
+        <h2 class="h2 rv" style="--d:.08s">Forest vignettes</h2>
+      </div>
+      <p class="lead rv" style="--d:.14s;max-width:34ch">Tap any frame to view it full-size. Best experienced slowly, like everything else here.</p>
+    </div>
+    <div class="bento">
+      <button class="gitem g-a rv" data-src="https://images.unsplash.com/photo-1711192702535-eac61a78ecb0?q=80&w=1800&auto=format&fit=crop" data-cap="Sunlit slopes over the valley" data-testid="gallery-item-1"><img src="https://images.unsplash.com/photo-1711192702535-eac61a78ecb0?q=80&w=900&auto=format&fit=crop" alt="Sunlit green slopes" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.06s" data-src="https://images.unsplash.com/photo-1486707471592-8e7eb7e36f78?q=80&w=1800&auto=format&fit=crop" data-cap="Dawn mist in the pines" data-testid="gallery-item-2"><img src="https://images.unsplash.com/photo-1486707471592-8e7eb7e36f78?q=80&w=600&auto=format&fit=crop" alt="Mist rising through pine canopy" loading="lazy"></button>
+      <button class="gitem g-b rv" style="--d:.12s" data-src="https://images.unsplash.com/photo-1575305327780-a887f284432f?q=80&w=1800&auto=format&fit=crop" data-cap="Monsoon falls from above" data-testid="gallery-item-3"><img src="https://images.unsplash.com/photo-1575305327780-a887f284432f?q=80&w=700&auto=format&fit=crop" alt="Aerial view of a waterfall" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.18s" data-src="https://images.unsplash.com/photo-1500614922032-b6dd337b1313?q=80&w=1800&auto=format&fit=crop" data-cap="An elephant on the forest track" data-testid="gallery-item-4"><img src="https://images.unsplash.com/photo-1500614922032-b6dd337b1313?q=80&w=600&auto=format&fit=crop" alt="Wild elephant walking a forest path" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.24s" data-src="https://images.unsplash.com/photo-1595877244574-e90ce41ce089?q=80&w=1800&auto=format&fit=crop" data-cap="A cottage among the trees" data-testid="gallery-item-5"><img src="https://images.unsplash.com/photo-1595877244574-e90ce41ce089?q=80&w=600&auto=format&fit=crop" alt="Wooden house surrounded by green trees" loading="lazy"></button>
+      <button class="gitem g-c rv" style="--d:.3s" data-src="https://images.unsplash.com/photo-1727706572437-4fcda0cbd66f?q=80&w=1800&auto=format&fit=crop" data-cap="Inside the timber loft" data-testid="gallery-item-6"><img src="https://images.unsplash.com/photo-1727706572437-4fcda0cbd66f?q=80&w=900&auto=format&fit=crop" alt="Warm timber loft bedroom" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.36s" data-src="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?q=80&w=1800&auto=format&fit=crop" data-cap="The reservoir at first light" data-testid="gallery-item-7"><img src="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?q=80&w=600&auto=format&fit=crop" alt="Misty lake pier at sunrise" loading="lazy"></button>
+      <button class="gitem g-c rv" style="--d:.42s" data-src="https://images.unsplash.com/photo-1657382815018-db1c24acca14?q=80&w=1800&auto=format&fit=crop" data-cap="Falls deep in the jungle" data-testid="gallery-item-8"><img src="https://images.unsplash.com/photo-1657382815018-db1c24acca14?q=80&w=900&auto=format&fit=crop" alt="Waterfall in dense jungle" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.48s" data-src="https://images.unsplash.com/photo-1789930153790-6ccf207aed1d?q=80&w=1800&auto=format&fit=crop" data-cap="Lamplight, room two" data-testid="gallery-item-9"><img src="https://images.unsplash.com/photo-1789930153790-6ccf207aed1d?q=80&w=600&auto=format&fit=crop" alt="Warm lamp beside floral bedding" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.54s" data-src="https://images.unsplash.com/photo-1720591658325-90372cc7da02?q=80&w=1800&auto=format&fit=crop" data-cap="The ghat road home" data-testid="gallery-item-10"><img src="https://images.unsplash.com/photo-1720591658325-90372cc7da02?q=80&w=600&auto=format&fit=crop" alt="Winding mountain road in mist" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow lav rv">06 — Guest Chronicles</p>
+        <h2 class="h2 rv" style="--d:.08s">Field notes from our guests</h2>
+      </div>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote rv" style="--d:.05s" data-testid="quote-1">
+        <p>Falling asleep to rain tapping the copper gutters and waking to a wall of rolling mist... RanthalWoods is not a hotel, it's a recalibration of the senses.</p>
+        <div class="quote-meta"><b>Dr. Ananya &amp; Siddharth N.</b><small>Bengaluru</small><small class="stayed">Stayed in The Lantern Loft</small></div>
+      </blockquote>
+      <blockquote class="quote rv" style="--d:.15s" data-testid="quote-2">
+        <p>The Malabar dinner cooked in clay pots over open embers was worth the mountain drive alone. No Wi-Fi in the woods was the greatest gift.</p>
+        <div class="quote-meta"><b>Marcus &amp; Elena V.</b><small>Bristol, UK</small><small class="stayed">Stayed in The Shola Glasshouse</small></div>
+      </blockquote>
+      <blockquote class="quote rv" style="--d:.25s" data-testid="quote-3">
+        <p>We spent hours on the verandah spotting emerald doves and hornbills. The hosts treat the surrounding rainforest like sacred ground.</p>
+        <div class="quote-meta"><b>Rohan &amp; Meera C.</b><small>Mumbai</small><small class="stayed">Stayed in Cardamom Forest Villa</small></div>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap faq-wrap">
+    <div style="text-align:center;margin-bottom:3rem">
+      <p class="eyebrow rv" style="justify-content:center">07 — Good To Know</p>
+      <h2 class="h2 rv" style="--d:.08s">Frequently asked</h2>
+    </div>
+    <div id="faqList">
+      <div class="acc rv" data-testid="faq-1">
+        <button class="acc-btn" data-testid="faq-trigger-1" aria-expanded="false">How do we reach RanthalWoods from Calicut or Bangalore?<span class="ic" aria-hidden="true"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><p>We sit in the Wayanad highlands of Kerala. From Kozhikode (Calicut) International Airport it is roughly 88 km — a beautiful 2.5-hour climb up the Thamarassery ghat pass. From Bangalore, it's a comfortable 6-hour drive via Mysore and the Bandipur forest road. We share exact directions and can arrange pickups with every confirmation.</p></div></div>
+      </div>
+      <div class="acc rv" style="--d:.05s" data-testid="faq-2">
+        <button class="acc-btn" data-testid="faq-trigger-2" aria-expanded="false">Why are there no fixed room prices on the site?<span class="ic" aria-hidden="true"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><p>Because every stay here is bespoke. We host only a few guests at a time, and rates depend on season, length of retreat, culinary arrangements and treks. WhatsApp or send the form — we reply within a few hours with tailored availability and pricing.</p></div></div>
+      </div>
+      <div class="acc rv" style="--d:.1s" data-testid="faq-3">
+        <button class="acc-btn" data-testid="faq-trigger-3" aria-expanded="false">Is the homestay suitable for children and elderly guests?<span class="ic" aria-hidden="true"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><p>Yes. The Cardamom Forest Villa is fully ground-level with gentle paved paths. The property sits on natural sloped terrain, but our team assists with luggage and mobility throughout your stay.</p></div></div>
+      </div>
+      <div class="acc rv" style="--d:.15s" data-testid="faq-4">
+        <button class="acc-btn" data-testid="faq-trigger-4" aria-expanded="false">What is the best season to visit?<span class="ic" aria-hidden="true"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><p>Wayanad is stunning year-round. June–September brings the dramatic monsoon — thundering falls and deep mist. October–February brings crisp evenings made for the fireplace and bonfire. March–May stays pleasantly cool compared to the plains.</p></div></div>
+      </div>
+      <div class="acc rv" style="--d:.2s" data-testid="faq-5">
+        <button class="acc-btn" data-testid="faq-trigger-5" aria-expanded="false">Can you arrange jeeps, guides and trekking passes?<span class="ic" aria-hidden="true"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><p>Absolutely. We arrange forest department trekking passes, local 4x4 open-top jeeps and English/Malayalam-speaking naturalist guides directly from the homestay for Chembra, the falls and the sanctuary.</p></div></div>
+      </div>
+      <div class="acc rv" style="--d:.25s" data-testid="faq-6">
+        <button class="acc-btn" data-testid="faq-trigger-6" aria-expanded="false">What does a stay include?<span class="ic" aria-hidden="true"></span></button>
+        <div class="acc-panel"><div class="acc-inner"><p>Your suite, all meals from the Malabar kitchen (breakfast, lunch, dinner and estate coffee/tea), guided morning walks, evening bonfire, and spring-fed water throughout. Anything special — a candlelit dinner, a private trek — just add it to your enquiry.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">08 — Begin Your Stay</p>
+        <h2 class="h2 rv" style="--d:.08s">Tell us when the forest<br>should expect you</h2>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="rv" style="--d:.1s">
+        <div class="wa-card">
+          <h3>Fastest: WhatsApp</h3>
+          <p>Message us directly — we usually reply within the hour between dawn walks and dinner service.</p>
+          <a class="btn" data-wa href="https://wa.me/919447012345?text=Hello%20RanthalWoods!%20I%20would%20like%20to%20enquire%20about%20availability." target="_blank" rel="noopener" data-testid="whatsapp-direct">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1-4.9a8.4 8.4 0 1 1 17-3.6Z"/></svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+        <div class="contact-lines" style="margin-top:1.4rem">
+          <div class="cline"><span>Phone</span><a href="tel:+919447012345" data-testid="contact-phone">+91 94470 12345</a></div>
+          <div class="cline"><span>Email</span><a href="mailto:hello@ranthalwoods.com" data-testid="contact-email">hello@ranthalwoods.com</a></div>
+          <div class="cline"><span>Where</span><b>Wayanad Highlands, Kerala, India</b></div>
+          <div class="cline"><span>Check-in</span><b>1:00 PM &bull; Check-out 11:00 AM</b></div>
+        </div>
+      </div>
+      <form class="form rv" style="--d:.2s" id="enqForm" data-testid="enquiry-form">
+        <h3>Reservation enquiry</h3>
+        <label>Name<input type="text" id="fName" placeholder="Your full name" required data-testid="form-name"></label>
+        <label>Phone / WhatsApp<input type="tel" id="fPhone" placeholder="+91 ..." required data-testid="form-phone"></label>
+        <label>Email<input type="email" id="fEmail" placeholder="you@example.com" data-testid="form-email"></label>
+        <label>Guests<select id="fGuests" data-testid="form-guests">
+          <option>1–2 guests</option><option selected>2–3 guests</option><option>4–5 guests</option><option>6+ guests</option>
+        </select></label>
+        <label>Preferred suite<select id="fSuite" data-testid="form-suite">
+          <option selected>No preference — surprise us</option>
+          <option>The Shola Glasshouse</option>
+          <option>The Lantern Loft</option>
+          <option>The Cardamom Forest Villa</option>
+        </select></label>
+        <label>Check-in<input type="date" id="fIn" data-testid="form-checkin"></label>
+        <label>Check-out<input type="date" id="fOut" data-testid="form-checkout"></label>
+        <label class="full">Anything special?<textarea id="fMsg" placeholder="Anniversaries, treks, dietary needs, quiet corners..." data-testid="form-message"></textarea></label>
+        <button type="submit" class="btn" data-testid="form-submit">Send Enquiry via WhatsApp</button>
+        <div class="sent" id="sentNote" data-testid="form-sent">Opening WhatsApp with your enquiry&hellip; If it didn't open, allow pop-ups or message us at +91 94470 12345.</div>
+        <p class="form-note">No accounts, no spam — your enquiry opens directly in WhatsApp, addressed to us.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-word" aria-hidden="true">RanthalWoods</div>
+    <div class="foot-grid">
+      <div>
+        <p class="eyebrow lav" style="margin-bottom:1rem">The Ranthal Promise</p>
+        <p>A small homestay kept the old way — laterite walls, wild teak floors, brass lanterns, and a forest we protect more than we use.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about" data-testid="footer-about">The Stay</a></li>
+          <li><a href="#rooms" data-testid="footer-rooms">Suites</a></li>
+          <li><a href="#attractions" data-testid="footer-attractions">Attractions</a></li>
+          <li><a href="#gallery" data-testid="footer-gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach Us</h4>
+        <ul>
+          <li><a data-wa href="https://wa.me/919447012345" target="_blank" rel="noopener" data-testid="footer-whatsapp">WhatsApp</a></li>
+          <li><a href="tel:+919447012345" data-testid="footer-phone">+91 94470 12345</a></li>
+          <li><a href="mailto:hello@ranthalwoods.com" data-testid="footer-email">hello@ranthalwoods.com</a></li>
+          <li><span class="num">11.5542&deg; N, 76.1287&deg; E</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>&copy; <span id="year">2025</span> RanthalWoods &bull; Wayanad, Kerala</span>
+      <span>Crafted with laterite, teak &amp; rain</span>
+    </div>
+  </div>
+</footer>
+
+<!-- floating whatsapp -->
+<a class="wa-float" data-wa href="https://wa.me/919447012345" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-testid="whatsapp-float">
+  <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1-4.9a8.4 8.4 0 1 1 17-3.6Z"/><path d="M8.5 10.5c.6 1.8 2.2 3.4 4 4l1.5-1.5 2.5 1c-.5 1.5-2 2-3.5 1.5-2.6-.8-5.2-3.4-6-6-.5-1.5 0-3 1.5-3.5l1 2.5-1 1.5Z"/></svg>
+</a>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image preview">
+  <button class="lb-close" id="lbClose" data-testid="lightbox-close">CLOSE &times;</button>
+  <img id="lbImg" src="" alt="Expanded gallery image">
+  <span class="lb-cap" id="lbCap"></span>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "919447012345"; /* WhatsApp number — replace with your own */
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* year */
+  $("#year").textContent = new Date().getFullYear();
+
+  /* set all whatsapp links from one place */
+  $$("[data-wa]").forEach(function(a){
+    var base = a.getAttribute("href").split("?")[0].replace(/919447012345/, WA);
+    var text = a.getAttribute("href").split("text=")[1];
+    a.href = base + (text ? "?text=" + text : "");
+  });
+
+  /* scroll progress + nav bg */
+  var nav = $("#nav"), prog = $("#progress");
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (y/h)*100 : 0) + "%";
+    nav.classList.toggle("scrolled", y > 40);
+    var hero = $(".hero-bg img");
+    if (hero && y < window.innerHeight) hero.style.setProperty("--py", (y*0.28)+"px");
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function(){ if(!ticking){ requestAnimationFrame(function(){ onScroll(); ticking=false; }); ticking=true; } }, {passive:true});
+  onScroll();
+
+  /* hero mouse parallax */
+  var heroImg = $("#heroImg");
+  if (heroImg && window.matchMedia("(pointer:fine)").matches){
+    document.querySelector(".hero").addEventListener("mousemove", function(e){
+      var dx = (e.clientX/window.innerWidth - .5)*14, dy = (e.clientY/window.innerHeight - .5)*10;
+      heroImg.style.translate = dx+"px "+dy+"px";
+    });
+  }
+
+  /* reveal on scroll */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+  $$(".rv").forEach(function(el){ io.observe(el); });
+
+  /* counters */
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target, target = +el.getAttribute("data-count"), t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min((ts-t0)/1600, 1);
+        el.textContent = Math.round(target*(1-Math.pow(1-p,3))).toLocaleString("en-IN");
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      cio.unobserve(el);
+    });
+  }, {threshold:.6});
+  $$("[data-count]").forEach(function(el){ cio.observe(el); });
+
+  /* active nav */
+  var links = $$(".nav-links a");
+  var sio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(l){ l.classList.toggle("active", l.getAttribute("href") === "#"+en.target.id); });
+      }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  ["about","rooms","amenities","attractions","gallery","faq"].forEach(function(id){
+    var s = document.getElementById(id); if(s) sio.observe(s);
+  });
+
+  /* mobile menu */
+  var menu = $("#menu");
+  function setMenu(open){
+    menu.classList.toggle("open", open);
+    menu.setAttribute("aria-hidden", String(!open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  $("#burger").addEventListener("click", function(){ setMenu(true); });
+  $("#menuClose").addEventListener("click", function(){ setMenu(false); });
+  $$(".menu a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+
+  /* toast */
+  var toast = $("#toast"), toastT;
+  window.showToast = function(msg){
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  };
+
+  /* suite prefill */
+  $$(".room-link").forEach(function(b){
+    b.addEventListener("click", function(){
+      var suite = b.getAttribute("data-suite");
+      var sel = $("#fSuite");
+      $$("option", sel).forEach(function(o){ if(o.textContent === suite) sel.value = o.value; });
+      document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+      showToast(suite + " preselected — now tell us your dates.");
+    });
+  });
+
+  /* attraction filters */
+  $$(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      $$(".chip").forEach(function(c){ c.classList.remove("on"); });
+      chip.classList.add("on");
+      var f = chip.getAttribute("data-f");
+      $$(".dest").forEach(function(d){
+        var show = f === "all" || d.getAttribute("data-cat") === f;
+        d.classList.toggle("hide", !show);
+        if(show){ d.style.animation = "none"; void d.offsetWidth; d.style.animation = ""; }
+      });
+    });
+  });
+
+  /* gallery lightbox */
+  var lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+  $$(".gitem").forEach(function(g){
+    g.addEventListener("click", function(){
+      lbImg.src = g.getAttribute("data-src");
+      lbCap.textContent = g.getAttribute("data-cap");
+      lb.classList.add("open"); document.body.style.overflow = "hidden";
+    });
+  });
+  function closeLb(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+  $("#lbClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeLb(); setMenu(false); }
+  });
+
+  /* faq accordion */
+  $$(".acc-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var acc = btn.parentElement, open = acc.classList.contains("open");
+      $$(".acc").forEach(function(a){ a.classList.remove("open"); $$(".acc-btn", a).forEach(function(b){ b.setAttribute("aria-expanded","false"); }); });
+      if(!open){ acc.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+    });
+  });
+
+  /* enquiry form -> whatsapp */
+  $("#enqForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = function(id){ var el = $(id); return el ? el.value.trim() : ""; };
+    var lines = [
+      "Hello RanthalWoods! New stay enquiry:",
+      "",
+      "Name: " + v("#fName"),
+      "Phone: " + v("#fPhone")
+    ];
+    if(v("#fEmail")) lines.push("Email: " + v("#fEmail"));
+    lines.push("Guests: " + v("#fGuests"));
+    lines.push("Suite: " + v("#fSuite"));
+    if(v("#fIn") || v("#fOut")) lines.push("Dates: " + (v("#fIn")||"flexible") + "  to  " + (v("#fOut")||"flexible"));
+    if(v("#fMsg")) lines.push("Notes: " + v("#fMsg"));
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+    $("#sentNote").classList.add("show");
+    showToast("Enquiry ready — opening WhatsApp.");
+    setTimeout(function(){ window.open(url, "_blank", "noopener"); }, 400);
+  });
+})();
+</script>
+</body>
+</html>
