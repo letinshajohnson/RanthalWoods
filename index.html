@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RanthalWoods — Homestay in Kodanad, Kerala</title>
-<meta name="description" content="RanthalWoods is a lantern-lit homestay near Kodanad, Kerala. Bespoke suites, slow Malabar food and nearby forest, waterfall and wildlife experiences.">
+<meta name="description" content="RanthalWoods is a lantern-lit homestay near Kodanad, Kerala, with nearby forest, waterfall and wildlife experiences.">
 <meta property="og:title" content="RanthalWoods — A Lantern in the Mist">
 <meta property="og:description" content="A homestay near Kodanad, Kerala. Mist-filled mornings, woodfire evenings.">
 <meta property="og:image" content="images/photo-1675702662605-57e37a8cb2c3.jpg">
@@ -89,10 +89,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-hei
 .hero-bg{position:absolute;inset:0;overflow:hidden}
 .hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.14) translateY(var(--py,0));will-change:transform}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(9,19,14,.55) 38%,rgba(9,19,14,.25) 65%,rgba(0,0,0,.35))}
-.hero-in{position:relative;z-index:2;width:100%;padding-bottom:clamp(2rem,4vw,3.5rem)}
+.hero-in{position:relative;top:clamp(.75rem,2vh,1.25rem);z-index:2;width:100%;padding-bottom:clamp(2rem,4vw,3.5rem)}
 .hud{position:absolute;top:110px;right:clamp(1.25rem,4vw,3rem);z-index:3;text-align:right;display:flex;flex-direction:column;gap:.5rem}
 .hero-badge{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lav);border:1px solid var(--lavsub);background:rgba(9,19,14,.4);backdrop-filter:blur(8px);border-radius:999px;padding:.55rem 1rem;margin-bottom:1.6rem}
-h1{font-size:clamp(2.7rem,8vw,6.4rem);font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(2.5rem,6.5vw,5.6rem);font-weight:600;text-transform:uppercase;letter-spacing:.01em}
 .hl{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .hl span{display:block;transform:translateY(112%);animation:lineUp 1.2s var(--ease) forwards}
 .hl:nth-child(2) span{animation-delay:.15s}
@@ -140,13 +140,12 @@ h1 .w-fire{color:var(--fire)}
 
 /* ---------- rooms ---------- */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:clamp(2.5rem,5vw,4rem);flex-wrap:wrap}
-.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.room-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
 .room{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .6s var(--ease),border-color .4s,background .4s;overflow:hidden}
 .room:hover{transform:translateY(-8px);border-color:rgba(224,122,95,.4);background:var(--surface2)}
 .room-img{position:relative;overflow:hidden;aspect-ratio:4/3}
 .room-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .room:hover .room-img img{transform:scale(1.07)}
-.room-tag{position:absolute;top:1rem;left:1rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(9,19,14,.72);backdrop-filter:blur(6px);color:var(--lav);border:1px solid var(--lavsub);padding:.45rem .8rem;border-radius:999px}
 .room-body{padding:1.7rem 1.7rem 1.9rem;display:flex;flex-direction:column;gap:1rem;flex:1}
 .room-body h3{font-size:1.35rem;font-weight:600}
 .room-cap{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fire)}
@@ -268,7 +267,7 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
 
 /* ---------- responsive ---------- */
 @media(max-width:1024px){
-  .rooms,.dests,.quotes{grid-template-columns:repeat(2,1fr)}
+  .room-photos,.dests,.quotes{grid-template-columns:repeat(2,1fr)}
   .amen{grid-template-columns:repeat(2,1fr)}
   .about-txt{grid-column:1/-1}.fieldnotes{grid-column:1/-1;flex-direction:row}
   .fieldnotes .fn-img{flex:1}
@@ -278,7 +277,12 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
 @media(max-width:760px){
   .nav-links,.alt-pill,.nav .btn{display:none}
   .burger{display:flex}
-  .rooms,.dests,.quotes,.amen,.foot-grid{grid-template-columns:1fr}
+  .hero{justify-content:flex-start}
+  .hero-in{top:0;margin-top:clamp(5.5rem,14vh,7rem);padding-bottom:2rem}
+  h1{font-size:clamp(1.85rem,8vw,2.35rem)}
+  .hero-sub{margin:1rem 0 1.4rem}
+  .hero-stats{margin-top:2rem}
+  .room-photos,.dests,.quotes,.amen,.foot-grid{grid-template-columns:1fr}
   .about-grid{gap:2rem}
   .fieldnotes{flex-direction:column}
   .hero-stats{flex-wrap:wrap}
@@ -311,14 +315,14 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#about" data-testid="nav-about">The Stay</a>
-      <a href="#rooms" data-testid="nav-rooms">Suites</a>
+      <a href="#rooms" data-testid="nav-rooms">Homestay</a>
       <a href="#amenities" data-testid="nav-amenities">Amenities</a>
       <a href="#attractions" data-testid="nav-attractions">Attractions</a>
       <a href="#gallery" data-testid="nav-gallery">Gallery</a>
       <a href="#faq" data-testid="nav-faq">FAQ</a>
     </nav>
     <div class="nav-right">
-      <span class="alt-pill"><span class="dot"></span>3,200 FT &bull; KERALA</span>
+      <!-- <span class="alt-pill"><span class="dot"></span>3,200 FT &bull; KERALA</span> -->
       <a href="#contact" class="btn" data-testid="nav-enquire">Enquire</a>
       <button class="burger" id="burger" data-testid="nav-burger" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
@@ -329,7 +333,7 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu-close" id="menuClose" data-testid="menu-close">CLOSE &times;</button>
   <a href="#about" data-testid="menu-about">The Stay <span>01</span></a>
-  <a href="#rooms" data-testid="menu-rooms">Suites <span>02</span></a>
+  <a href="#rooms" data-testid="menu-rooms">Homestay <span>02</span></a>
   <a href="#amenities" data-testid="menu-amenities">Amenities <span>03</span></a>
   <a href="#attractions" data-testid="menu-attractions">Attractions <span>04</span></a>
   <a href="#gallery" data-testid="menu-gallery">Gallery <span>05</span></a>
@@ -339,7 +343,7 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <div class="hero-bg"><img id="heroImg" src="images/photo-1675702662605-57e37a8cb2c3.jpg" alt="Mist rolling over the Western Ghats rainforest"></div>
+  <div class="hero-bg"><img id="heroImg" src="images/forest0.png" alt="Mist rolling over the Western Ghats rainforest"></div>
   <div class="hud" aria-hidden="true">
     <span class="num">ABHAYARANYAM ROAD &bull; KODANAD</span>
     <span class="num" style="color:var(--fire)">KERALA &bull; INDIA</span>
@@ -354,12 +358,12 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
     <p class="hero-sub">A lantern-lit homestay near Kodanad — mist-filled mornings, woodfire evenings, and Kerala's waterfalls, forests and pilgrimage sites at your doorstep.</p>
     <div class="hero-cta">
       <a href="#contact" class="btn" data-testid="hero-enquire">Enquire for Dates</a>
-      <a href="#rooms" class="btn ghost" data-testid="hero-explore">Explore the Suites</a>
+      <a href="#rooms" class="btn ghost" data-testid="hero-explore">Explore the Stay</a>
     </div>
     <div class="hero-stats">
-      <div class="stat"><b><span data-count="3200">0</span> ft</b><small>Highland altitude</small></div>
-      <div class="stat"><b><span data-count="4">0</span></b><small>Bespoke suites</small></div>
-      <div class="stat"><b><span data-count="14">0</span> acres</b><small>Private shola forest</small></div>
+      <div class="stat"><b>Kodanad</b><small>Homestay location</small></div>
+      <div class="stat"><b><span data-count="4">0</span> bedrooms</b><small>Space to stay together</small></div>
+      <div class="stat"><b><span data-count="15">0</span> guests</b><small>Maximum capacity</small></div>
       <div class="stat"><b>Zero</b><small>Light pollution</small></div>
     </div>
   </div>
@@ -370,13 +374,13 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
 <div class="marquee" aria-hidden="true">
   <div class="mq" id="mq">
     <div class="mq-set">
-      <span>Ancient Shola Forests</span><i>&#10022;</i>
-      <span>Woodstove Evenings</span><i>&#10022;</i>
-      <span>Fresh Cardamom Breezes</span><i>&#10022;</i>
-      <span>Kerala Highland Architecture</span><i>&#10022;</i>
-      <span>Night Sky Lantern Trails</span><i>&#10022;</i>
-      <span>Slow Food Homestead Dining</span><i>&#10022;</i>
-      <span>Rain On Copper Gutters</span><i>&#10022;</i>
+      <span>Four Bedrooms &amp; Four Bathrooms</span><i>&#10022;</i>
+      <span>Space for Up to 15 Guests</span><i>&#10022;</i>
+      <span>Equipped Kitchen</span><i>&#10022;</i>
+      <span>Warm Timber Interiors</span><i>&#10022;</i>
+      <span>Satellite TV</span><i>&#10022;</i>
+      <span>Air-Conditioned Comfort</span><i>&#10022;</i>
+      <span>Private Parking</span><i>&#10022;</i>
     </div>
   </div>
 </div>
@@ -386,23 +390,23 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
   <div class="wrap about-grid">
     <div class="about-txt">
       <p class="eyebrow rv">01 — The Homestay</p>
-      <h2 class="h2 rv" style="--d:.08s">Built from laterite, wild teak<br>&amp; a love of the Ghats</h2>
-      <p class="big rv" style="--d:.14s">RanthalWoods began as a family grove near Kodanad — a place where the rain writes the day's only schedule.</p>
-      <p class="rv" style="--d:.2s">Today it is a small, slow homestay: thick laterite walls that keep the afternoons cool, floors of reclaimed wild teak, and terracotta roofs gathered from old Malabar homes. Four bespoke suites open onto the forest — no lobbies, no queues, no noise but the stream and the hornbills.</p>
-      <p class="rv" style="--d:.26s">Days here follow the old rhythm. Filter coffee at dawn while the mist lifts off the valley. A slow Malabar lunch cooked over firewood. Evenings under a brass ranthal — the traditional lantern that gives us our name — as the frogs begin their orchestra.</p>
+      <h2 class="h2 rv" style="--d:.08s">Room for everyone, close to Kodanad's wild heart</h2>
+      <p class="big rv" style="--d:.14s">Make yourself at home in a four-bedroom, four-bathroom homestay with space for up to 15 guests — a welcoming base for exploring Kodanad together.</p>
+      <p class="rv" style="--d:.2s">Enjoy the convenience of an equipped kitchen, air conditioning, satellite TV and private parking, with the comforts of home throughout your stay.</p>
+      <p class="rv" style="--d:.26s">Kodanad Elephant Interaction is 1.6 km away, with Manapattu Chira 2.8 km away and Haritha Bio Park around 4 km away. The area also offers easy access to the Kodanad Elephant Training Centre and Thottuva Dhanwanthari Temple.</p>
       <div class="creds rv" style="--d:.32s">
-        <div class="cred"><b>Slow Food</b><small>Firewood Malabar kitchen</small></div>
+        <div class="cred"><b>Forest Retreat</b><small>A nature-rich Kodanad escape</small></div>
         <div class="cred"><b>Spring Water</b><small>From protected upland springs</small></div>
         <div class="cred"><b>Dark Skies</b><small>No city glare, only lanterns</small></div>
       </div>
     </div>
     <div class="fieldnotes">
       <figure class="fn-img first rv" style="--d:.15s">
-        <img src="images/photo-1766671966028-618f17c3c51f.jpg" alt="Terraced tea estates in the Wayanad hills" loading="lazy">
+        <img src="images/homestay0.jpeg" alt="Terraced tea estates in the Wayanad hills" loading="lazy">
         <figcaption class="fn-cap"><span>Field note &mdash; 01</span><span>The estates below us</span></figcaption>
       </figure>
       <figure class="fn-img rv" style="--d:.3s">
-        <img src="images/photo-1609936968684-36b55c06ab7a.jpg" alt="Wooden cottage nestled in dense forest" loading="lazy">
+        <img src="images/homestay1.png" alt="Wooden cottage nestled in dense forest" loading="lazy">
         <figcaption class="fn-cap"><span>Field note &mdash; 02</span><span>The cottages within</span></figcaption>
       </figure>
     </div>
@@ -415,45 +419,24 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
     <div class="sec-head">
       <div>
         <p class="eyebrow rv">02 — Stay With Us</p>
-        <h2 class="h2 rv" style="--d:.08s">Suites shaped by the forest</h2>
+        <h2 class="h2 rv" style="--d:.08s">Warm timber, welcoming spaces</h2>
       </div>
-      <p class="lead rv" style="--d:.14s;max-width:36ch">Four suites, no two alike. Rates are shared personally with every enquiry — so tell us your dates and we'll craft the stay.</p>
+      <p class="lead rv" style="--d:.14s;max-width:36ch">Gather around the dining table, unwind in the comfortable living area, and enjoy the warmth of timber ceilings and classic wooden furnishings — inviting spaces to feel at home in Kodanad.</p>
     </div>
     <div class="rooms">
-      <article class="room rv" style="--d:.05s">
-        <div class="room-img">
-          <img src="images/photo-1575403071235-5dcd06cbf169.jpg" alt="The Shola Glasshouse cottage exterior" loading="lazy">
-          <span class="room-tag">Panoramic Ridge View</span>
+      <article class="room rv">
+        <div class="room-photos">
+          <div class="room-img"><img src="images/homestay2.png" alt="Dining table and wooden chairs beneath a timber ceiling at RanthalWoods" loading="lazy"></div>
+          <div class="room-img"><img src="images/homestay3.png" alt="Living area with a sofa, chairs and television at RanthalWoods" loading="lazy"></div>
+          <div class="room-img"><img src="images/homestay4.png" alt="Wooden dining table and chairs in a bright homestay interior" loading="lazy"></div>
         </div>
         <div class="room-body">
-          <span class="room-cap">2–3 Guests &bull; King Timber Bed</span>
-          <h3>The Shola Glasshouse</h3>
-          <p class="room-feat">Wraparound mist glass, a private open-air brass tub, and morning bird canopy. Comes with its own cast-iron tea stove for highland brews.</p>
-          <button class="room-link" data-suite="The Shola Glasshouse" data-testid="room-enquire-shola">Enquire for this suite &rarr;</button>
-        </div>
-      </article>
-      <article class="room rv" style="--d:.15s">
-        <div class="room-img">
-          <img src="images/photo-1631630259742-c0f0b17c6c10.jpg" alt="The Lantern Loft with fireplace and forest windows" loading="lazy">
-          <span class="room-tag">Attic &amp; Fireplace</span>
-        </div>
-        <div class="room-body">
-          <span class="room-cap">2 Guests &bull; Mezzanine Loft</span>
-          <h3>The Lantern Loft</h3>
-          <p class="room-feat">A wood-burning hearth, skylight for stargazing from bed, cedar-lined reading nook and a small French balcony over the ferns.</p>
-          <button class="room-link" data-suite="The Lantern Loft" data-testid="room-enquire-loft">Enquire for this suite &rarr;</button>
-        </div>
-      </article>
-      <article class="room rv" style="--d:.25s">
-        <div class="room-img">
-          <img src="images/photo-1449158743715-0a90ebb6d2d8.jpg" alt="The Cardamom Forest Villa surrounded by rainforest" loading="lazy">
-          <span class="room-tag">Family Sanctuary</span>
-        </div>
-        <div class="room-body">
-          <span class="room-cap">4–5 Guests &bull; Dual Suites</span>
-          <h3>The Cardamom Forest Villa</h3>
-          <p class="room-feat">A private verandah over the stream, handcrafted laterite walls, heirloom planter chairs and an outdoor fire pit for long family evenings.</p>
-          <button class="room-link" data-suite="The Cardamom Forest Villa" data-testid="room-enquire-villa">Enquire for this suite &rarr;</button>
+          <span class="room-cap">Kodanad &bull; Kerala</span>
+          <h3>Stay at RanthalWoods</h3>
+          <p class="room-feat">Warm timber ceilings and classic wooden furnishings give the living and dining spaces a relaxed, homely feel.</p>
+          <p class="room-feat">The four-bedroom, four-bathroom homestay welcomes up to 15 guests, making it a comfortable base for families and groups exploring Kodanad.</p>
+          <p class="room-feat">Prepare meals in the equipped kitchen, relax with satellite TV and air conditioning, and enjoy the convenience of private parking.</p>
+          <a class="room-link" href="#contact" data-testid="room-enquire">Enquire about your stay &rarr;</a>
         </div>
       </article>
     </div>
@@ -466,33 +449,33 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
     <div class="sec-head">
       <div>
         <p class="eyebrow rv">03 — Handcrafted Living</p>
-        <h2 class="h2 rv" style="--d:.08s">Everything you need.<br>Nothing you don't.</h2>
+        <h2 class="h2 rv" style="--d:.08s">Everyday comforts,<br>all under one roof.</h2>
       </div>
     </div>
     <div class="amen">
-      <div class="amen-cell rv" style="--d:.03s"><span class="amen-tag">Pure Water</span>
-        <svg viewBox="0 0 24 24"><path d="M12 21c-4.4 0-7-3-7-6.5C5 10 12 3 12 3s7 7 7 11.5c0 3.5-2.6 6.5-7 6.5Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>
-        <h3>Spring-Fed Dip Pool</h3><p>Natural mineral water channeled straight from protected upland mountain springs.</p>
+      <div class="amen-cell rv" style="--d:.03s"><span class="amen-tag">Gather</span>
+        <svg viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 11v9h20v-9a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M2 15h20M5 20v2M19 20v2"/></svg>
+        <h3>Living &amp; Dining Areas</h3><p>Relax in the furnished living area or gather around the dining table beneath warm timber ceilings.</p>
       </div>
-      <div class="amen-cell rv" style="--d:.09s"><span class="amen-tag">Culinary</span>
-        <svg viewBox="0 0 24 24"><path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-3.5 3-5 4-8Z"/><path d="M12 22v-3"/><path d="M7 22h10"/></svg>
-        <h3>Malabar Kitchen Hearth</h3><p>Seasonal slow cooking with garden spices, fresh coconut and hand-ground rice appams.</p>
+      <div class="amen-cell rv" style="--d:.09s"><span class="amen-tag">Self-Catering</span>
+        <svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM2 10h20M8 10V7a4 4 0 0 1 8 0v3M7 14h.01M12 14h.01M17 14h.01"/></svg>
+        <h3>Equipped Kitchen</h3><p>Prepare your own meals with the convenience of an equipped kitchen during your stay.</p>
       </div>
-      <div class="amen-cell rv" style="--d:.15s"><span class="amen-tag">Wilderness</span>
-        <svg viewBox="0 0 24 24"><path d="M8 21V9l4-6 4 6v12"/><path d="M8 13H4v8"/><path d="M16 13h4v8"/><path d="M12 21v-4"/></svg>
-        <h3>Guided Shola Walks</h3><p>Dawn birdwatching and botanist-led trails through our private, undisturbed forest.</p>
+      <div class="amen-cell rv" style="--d:.15s"><span class="amen-tag">Room to Unwind</span>
+        <svg viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v6M5 14v-3h5a3 3 0 0 1 3 3M21 18V11a2 2 0 0 0-2-2h-6"/></svg>
+        <h3>Four Bedrooms &amp; Four Bathrooms</h3><p>Settle in with the comfort and privacy of four bedrooms and four bathrooms.</p>
       </div>
-      <div class="amen-cell rv" style="--d:.21s"><span class="amen-tag">Evenings</span>
-        <svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
-        <h3>The Stargazer's Firepit</h3><p>Nightly bonfires lit beside traditional brass ranthals under zero-light-pollution skies.</p>
+      <div class="amen-cell rv" style="--d:.21s"><span class="amen-tag">Entertainment</span>
+        <svg viewBox="0 0 24 24"><path d="M3 5h18v13H3zM8 22l4-4 4 4"/></svg>
+        <h3>Satellite TV</h3><p>Unwind with a flat-screen TV featuring satellite channels.</p>
       </div>
-      <div class="amen-cell rv" style="--d:.27s"><span class="amen-tag">Estate Brews</span>
-        <svg viewBox="0 0 24 24"><path d="M17 8h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M8 2v2.5M12 2v2.5"/></svg>
-        <h3>Artisanal Pour-Over &amp; Spices</h3><p>Single-estate robusta &amp; arabica roasted on the property hearth, with spices to carry home.</p>
+      <div class="amen-cell rv" style="--d:.27s"><span class="amen-tag">Comfort</span>
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 4.8l3 1.7 3-1.7M9 19.2l3-1.7 3 1.7M4.8 9l1.7 3-1.7 3M19.2 9l-1.7 3 1.7 3"/></svg>
+        <h3>Air Conditioning</h3><p>Air conditioning adds comfort throughout your stay.</p>
       </div>
-      <div class="amen-cell rv" style="--d:.33s"><span class="amen-tag">Rest</span>
-        <svg viewBox="0 0 24 24"><path d="M12 6c-1.5-1.7-3.7-2.3-6-2v14c2.3-.3 4.5.3 6 2 1.5-1.7 3.7-2.3 6-2V4c-2.3-.3-4.5.3-6 2Z"/><path d="M12 6v14"/></svg>
-        <h3>Unplugged Silence Library</h3><p>Curated flora books, poetry, board games and quiet forest decks for doing beautifully little.</p>
+      <div class="amen-cell rv" style="--d:.33s"><span class="amen-tag">Convenience</span>
+        <svg viewBox="0 0 24 24"><path d="m5 17-2-6 2-5h14l2 5-2 6H5Z"/><path d="M3 11h18M6 17v2M18 17v2"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></svg>
+        <h3>Private Parking</h3><p>Private parking is available at the homestay for added convenience.</p>
       </div>
     </div>
   </div>
@@ -659,16 +642,16 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
       <p class="lead rv" style="--d:.14s;max-width:34ch">Tap any frame to view it full-size. Best experienced slowly, like everything else here.</p>
     </div>
     <div class="bento">
-      <button class="gitem g-a rv" data-src="images/photo-1711192702535-eac61a78ecb0.jpg" data-cap="Sunlit slopes over the valley" data-testid="gallery-item-1"><img src="images/photo-1711192702535-eac61a78ecb0.jpg" alt="Sunlit green slopes" loading="lazy"></button>
-      <button class="gitem rv" style="--d:.06s" data-src="images/photo-1486707471592-8e7eb7e36f78.jpg" data-cap="Dawn mist in the pines" data-testid="gallery-item-2"><img src="images/photo-1486707471592-8e7eb7e36f78.jpg" alt="Mist rising through pine canopy" loading="lazy"></button>
-      <button class="gitem g-b rv" style="--d:.12s" data-src="images/photo-1575305327780-a887f284432f.jpg" data-cap="Monsoon falls from above" data-testid="gallery-item-3"><img src="images/photo-1575305327780-a887f284432f.jpg" alt="Aerial view of a waterfall" loading="lazy"></button>
-      <button class="gitem rv" style="--d:.18s" data-src="images/photo-1500614922032-b6dd337b1313.jpg" data-cap="An elephant on the forest track" data-testid="gallery-item-4"><img src="images/photo-1500614922032-b6dd337b1313.jpg" alt="Wild elephant walking a forest path" loading="lazy"></button>
-      <button class="gitem rv" style="--d:.24s" data-src="images/photo-1595877244574-e90ce41ce089.jpg" data-cap="A cottage among the trees" data-testid="gallery-item-5"><img src="images/photo-1595877244574-e90ce41ce089.jpg" alt="Wooden house surrounded by green trees" loading="lazy"></button>
-      <button class="gitem g-c rv" style="--d:.3s" data-src="images/photo-1727706572437-4fcda0cbd66f.jpg" data-cap="Inside the timber loft" data-testid="gallery-item-6"><img src="images/photo-1727706572437-4fcda0cbd66f.jpg" alt="Warm timber loft bedroom" loading="lazy"></button>
-      <button class="gitem rv" style="--d:.36s" data-src="images/photo-1495616811223-4d98c6e9c869.jpg" data-cap="The reservoir at first light" data-testid="gallery-item-7"><img src="images/photo-1495616811223-4d98c6e9c869.jpg" alt="Misty lake pier at sunrise" loading="lazy"></button>
+      <button class="gitem g-a rv" data-src="images/malayattoor_pilgrimate.jpg" data-cap="A quiet chapel above the hills" data-testid="gallery-item-1"><img src="images/malayattoor_pilgrimate.jpg" alt="Small chapel standing on a rocky hilltop" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.06s" data-src="images/mahagany_thottam.png" data-cap="A footbridge through the forest" data-testid="gallery-item-2"><img src="images/mahagany_thottam.png" alt="Wooden footbridge crossing a lush forest" loading="lazy"></button>
+      <button class="gitem g-b rv" style="--d:.12s" data-src="images/photo-1575305327780-a887f284432f.jpg" data-cap="Water flowing over a forest-framed waterfall" data-testid="gallery-item-3"><img src="images/photo-1575305327780-a887f284432f.jpg" alt="Broad waterfall cascading over a rocky ledge into a forested river" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.18s" data-src="images/panamkuzhy-eco-tourism.png" data-cap="An elephant at Panamkuzhy" data-testid="gallery-item-4"><img src="images/panamkuzhy-eco-tourism.png" alt="Elephant walking through a wooded enclosure at Panamkuzhy" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.24s" data-src="images/dollarbird_lake_retreat.png" data-cap="A hilltop retreat in the morning mist" data-testid="gallery-item-5"><img src="images/dollarbird_lake_retreat.png" alt="Small retreat buildings on a rocky hill surrounded by misty hills" loading="lazy"></button>
+      <button class="gitem g-c rv" style="--d:.3s" data-src="images/malayattoor_trip.png" data-cap="A lakeside gathering beneath green hills" data-testid="gallery-item-6"><img src="images/malayattoor_trip.png" alt="Decorated waterfront and lake beneath green hills" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.36s" data-src="images/good_friday.png" data-cap="Good Friday pilgrims at sunset" data-testid="gallery-item-7"><img src="images/good_friday.png" alt="Silhouettes of pilgrims carrying crosses across a hilltop at sunset" loading="lazy"></button>
       <button class="gitem g-c rv" style="--d:.42s" data-src="images/photo-1657382815018-db1c24acca14.jpg" data-cap="Falls deep in the jungle" data-testid="gallery-item-8"><img src="images/photo-1657382815018-db1c24acca14.jpg" alt="Waterfall in dense jungle" loading="lazy"></button>
-      <button class="gitem rv" style="--d:.48s" data-src="images/photo-1789930153790-6ccf207aed1d.jpg" data-cap="Lamplight, room two" data-testid="gallery-item-9"><img src="images/photo-1789930153790-6ccf207aed1d.jpg" alt="Warm lamp beside floral bedding" loading="lazy"></button>
-      <button class="gitem rv" style="--d:.54s" data-src="images/photo-1720591658325-90372cc7da02.jpg" data-cap="The ghat road home" data-testid="gallery-item-10"><img src="images/photo-1720591658325-90372cc7da02.jpg" alt="Winding mountain road in mist" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.48s" data-src="images/st_thomas_church.png" data-cap="Inside St Thomas Church" data-testid="gallery-item-9"><img src="images/st_thomas_church.png" alt="Ornate church sanctuary with carved wooden altar and rows of pews" loading="lazy"></button>
+      <button class="gitem rv" style="--d:.54s" data-src="images/plantation_road.png" data-cap="A misty road through the forest" data-testid="gallery-item-10"><img src="images/plantation_road.png" alt="Quiet paved road winding beneath a canopy of green trees in the mist" loading="lazy"></button>
     </div>
   </div>
 </section>
@@ -684,16 +667,16 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
     </div>
     <div class="quotes">
       <blockquote class="quote rv" style="--d:.05s" data-testid="quote-1">
-        <p>Falling asleep to rain tapping the copper gutters and waking to a wall of rolling mist... RanthalWoods is not a hotel, it's a recalibration of the senses.</p>
-        <div class="quote-meta"><b>Dr. Ananya &amp; Siddharth N.</b><small>Bengaluru</small><small class="stayed">Stayed in The Lantern Loft</small></div>
+        <p>A lovely place for a family vacation! The property offers a comfortable atmosphere with plenty of space to enjoy time together. The peaceful surroundings and beautiful setting make the stay special. Would definitely recommend Raanthal Woods for a relaxing family getaway!</p>
+        <div class="quote-meta"><b>Joel &amp; Lerish.</b><small>Kalady</small><small class="stayed">Stayed at RanthalWoods</small></div>
       </blockquote>
       <blockquote class="quote rv" style="--d:.15s" data-testid="quote-2">
-        <p>The Malabar dinner cooked in clay pots over open embers was worth the mountain drive alone. No Wi-Fi in the woods was the greatest gift.</p>
-        <div class="quote-meta"><b>Marcus &amp; Elena V.</b><small>Bristol, UK</small><small class="stayed">Stayed in The Shola Glasshouse</small></div>
+        <p>Had a wonderful experience at Raanthal Woods! A beautiful and peaceful place to relax and spend quality time with family and friends. The surroundings are lovely, and the atmosphere makes it a perfect getaway from busy city life. Highly recommended for anyone looking for a relaxing stay!</p>
+        <div class="quote-meta"><b>Dexo &amp; Sravan.</b><small>Malayattoor</small><small class="stayed">Stayed at RanthalWoods</small></div>
       </blockquote>
       <blockquote class="quote rv" style="--d:.25s" data-testid="quote-3">
-        <p>We spent hours on the verandah spotting emerald doves and hornbills. The hosts treat the surrounding rainforest like sacred ground.</p>
-        <div class="quote-meta"><b>Rohan &amp; Meera C.</b><small>Mumbai</small><small class="stayed">Stayed in Cardamom Forest Villa</small></div>
+        <p>Really enjoyed the experience at Raanthal Woods. Beautiful property, peaceful atmosphere and a great place to unwind. Perfect for a weekend getaway with loved ones. Definitely worth visiting!</p>
+        <div class="quote-meta"><b>Alan &amp; Hari.</b><small>Mumbai</small><small class="stayed">Stayed at RanthalWoods</small></div>
       </blockquote>
     </div>
   </div>
@@ -708,7 +691,7 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
     </div>
     <div id="faqList">
       <div class="acc rv" data-testid="faq-1">
-        <button class="acc-btn" data-testid="faq-trigger-1" aria-expanded="false">How do we reach RanthalWoods from Calicut or Bangalore?<span class="ic" aria-hidden="true"></span></button>
+        <button class="acc-btn" data-testid="faq-trigger-1" aria-expanded="false">How do we reach RanthalWoods?<span class="ic" aria-hidden="true"></span></button>
         <div class="acc-panel"><div class="acc-inner"><p>RanthalWoods is at Abhayaranyam Road, Vadakkambilly, Kodanad, Kerala 683544. We are reachable from Kochi and Coimbatore by road, and we can share exact directions and arrange pickups with every confirmation.</p></div></div>
       </div>
       <div class="acc rv" style="--d:.05s" data-testid="faq-2">
@@ -717,7 +700,7 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
       </div>
       <div class="acc rv" style="--d:.1s" data-testid="faq-3">
         <button class="acc-btn" data-testid="faq-trigger-3" aria-expanded="false">Is the homestay suitable for children and elderly guests?<span class="ic" aria-hidden="true"></span></button>
-        <div class="acc-panel"><div class="acc-inner"><p>Yes. The Cardamom Forest Villa is fully ground-level with gentle paved paths. The property sits on natural sloped terrain, but our team assists with luggage and mobility throughout your stay.</p></div></div>
+        <div class="acc-panel"><div class="acc-inner"><p>Yes, the homestay welcomes children and elderly guests. If you have specific accessibility or mobility needs, please let us know when you enquire so we can help you plan your stay.</p></div></div>
       </div>
       <div class="acc rv" style="--d:.15s" data-testid="faq-4">
         <button class="acc-btn" data-testid="faq-trigger-4" aria-expanded="false">What is the best season to visit?<span class="ic" aria-hidden="true"></span></button>
@@ -729,8 +712,8 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
       </div>
       <div class="acc rv" style="--d:.25s" data-testid="faq-6">
         <button class="acc-btn" data-testid="faq-trigger-6" aria-expanded="false">What does a stay include?<span class="ic" aria-hidden="true"></span></button>
-        <div class="acc-panel"><div class="acc-inner"><p>Your suite, all meals from the Malabar kitchen (breakfast, lunch, dinner and estate coffee/tea), guided morning walks, evening bonfire, and spring-fed water throughout. Anything special — a candlelit dinner, a private trek — just add it to your enquiry.</p></div></div>
-      </div>
+        <div class="acc-panel"><div class="acc-inner"><p>Your stay includes accommodation and access to the equipped kitchen, air conditioning, satellite TV and private parking. Meals are not included, but we can arrange them on request — please mention this when you enquire.</p></div></div>
+     </div>
     </div>
   </div>
 </section>
@@ -770,12 +753,6 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
         <label>Guests<select id="fGuests" data-testid="form-guests">
           <option>1–2 guests</option><option selected>2–3 guests</option><option>4–5 guests</option><option>6+ guests</option>
         </select></label>
-        <label>Preferred suite<select id="fSuite" data-testid="form-suite">
-          <option selected>No preference — surprise us</option>
-          <option>The Shola Glasshouse</option>
-          <option>The Lantern Loft</option>
-          <option>The Cardamom Forest Villa</option>
-        </select></label>
         <label>Check-in<input type="date" id="fIn" data-testid="form-checkin"></label>
         <label>Check-out<input type="date" id="fOut" data-testid="form-checkout"></label>
         <label class="full">Anything special?<textarea id="fMsg" placeholder="Anniversaries, treks, dietary needs, quiet corners..." data-testid="form-message"></textarea></label>
@@ -800,7 +777,7 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
         <h4>Explore</h4>
         <ul>
           <li><a href="#about" data-testid="footer-about">The Stay</a></li>
-          <li><a href="#rooms" data-testid="footer-rooms">Suites</a></li>
+          <li><a href="#rooms" data-testid="footer-rooms">Homestay</a></li>
           <li><a href="#attractions" data-testid="footer-attractions">Attractions</a></li>
           <li><a href="#gallery" data-testid="footer-gallery">Gallery</a></li>
         </ul>
@@ -930,17 +907,6 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
     clearTimeout(toastT); toastT = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
   };
 
-  /* suite prefill */
-  $$(".room-link").forEach(function(b){
-    b.addEventListener("click", function(){
-      var suite = b.getAttribute("data-suite");
-      var sel = $("#fSuite");
-      $$("option", sel).forEach(function(o){ if(o.textContent === suite) sel.value = o.value; });
-      document.getElementById("contact").scrollIntoView({behavior:"smooth"});
-      showToast(suite + " preselected — now tell us your dates.");
-    });
-  });
-
   /* attraction filters */
   $$(".chip").forEach(function(chip){
     chip.addEventListener("click", function(){
@@ -992,7 +958,6 @@ footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem;
     ];
     if(v("#fEmail")) lines.push("Email: " + v("#fEmail"));
     lines.push("Guests: " + v("#fGuests"));
-    lines.push("Suite: " + v("#fSuite"));
     if(v("#fIn") || v("#fOut")) lines.push("Dates: " + (v("#fIn")||"flexible") + "  to  " + (v("#fOut")||"flexible"));
     if(v("#fMsg")) lines.push("Notes: " + v("#fMsg"));
     var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
